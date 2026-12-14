@@ -84,7 +84,7 @@ services:
       # or wud ranks ls329 above ls4 and "updates" sonarr back to it. Dead once sonarr ships 4.0.21.
       - 'wud.tag.exclude=^4\.0\.20\.3014-ls\d\d\d$$'
   radarr:
-    image: ghcr.io/linuxserver/radarr:7.0.3.10918-ls330
+    image: ghcr.io/linuxserver/radarr:7.0.3.10918-ls331
     labels:
       - 'wud.tag.include=^\d+\.\d+\.\d+\.\d+-ls\d+$$'
       # wud's loose semver parse mangles 4.0.19.2979 into 4.0.1-9...; rewrite to 4.0.19-2979.<ls> first
@@ -151,7 +151,7 @@ services:
       - securo
     restart: unless-stopped
   unpackerr:
-    image: golift/unpackerr:1.1.0
+    image: golift/unpackerr:1.1.1
     labels:
       - 'wud.tag.include=^\d+\.\d+\.\d+$$'
     container_name: unpackerr
