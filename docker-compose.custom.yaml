@@ -64,7 +64,7 @@ services:
   # pinned versions for services defined in the yams-managed base file; bump after reviewing wud notifications.
   # ghcr.io/linuxserver = same images as lscr.io, but wud can read ghcr anonymously (its lscr provider needs a github token)
   jellyfin:
-    image: ghcr.io/linuxserver/jellyfin:12.4ubu2604-ls64
+    image: ghcr.io/linuxserver/jellyfin:12.4ubu2604-ls65
     labels:
       - 'wud.tag.include=^\d+\.\d+(\.\d+)?ubu\d+-ls\d+$$'
     volumes:
@@ -90,12 +90,12 @@ services:
       # wud's loose semver parse mangles 4.0.19.2979 into 4.0.1-9...; rewrite to 4.0.19-2979.<ls> first
       - 'wud.tag.transform=^(\d+\.\d+\.\d+)\.(\d+)-ls(\d+)$$ => $$1-$$2.$$3'
   bazarr:
-    image: ghcr.io/linuxserver/bazarr:v1.6.3-ls377
+    image: ghcr.io/linuxserver/bazarr:v1.6.3-ls378
     labels:
       - 'wud.tag.include=^v\d+\.\d+\.\d+-ls\d+$$'
       - 'wud.tag.transform=^v(\d+\.\d+\.\d+)-ls(\d+)$$ => $$1-$$2'
   prowlarr:
-    image: ghcr.io/linuxserver/prowlarr:3.1.0.5799-ls173
+    image: ghcr.io/linuxserver/prowlarr:3.2.1.5871-ls174
     labels:
       - 'wud.tag.include=^\d+\.\d+\.\d+\.\d+-ls\d+$$'
       # wud's loose semver parse mangles 4.0.19.2979 into 4.0.1-9...; rewrite to 4.0.19-2979.<ls> first
@@ -180,7 +180,7 @@ services:
       - TZ=${TZ}
     restart: unless-stopped
   cleanuparr:
-    image: ghcr.io/cleanuparr/cleanuparr:2.11.3
+    image: ghcr.io/cleanuparr/cleanuparr:2.11.5
     labels:
       - 'wud.tag.include=^\d+\.\d+\.\d+$$'
     container_name: cleanuparr
@@ -219,11 +219,7 @@ services:
       start_period: 90s
   # used by trawl
   redis:
-    image: redis:8.8-alpine
-    labels:
-      - 'wud.tag.include=^8\.8-alpine$$'
-      - 'wud.watch.digest=true'
-      - 'wud.trigger.exclude=dockercompose.yams' # rebuilds of a floating tag: notify only
+    image: redis:8.12-alpine
     restart: unless-stopped
     volumes:
       - redis_data:/data
@@ -243,7 +239,7 @@ services:
     volumes:
       - ${INSTALL_DIRECTORY}/config/decluttarr/config.yaml:/app/config/config.yaml
   navidrome:
-    image: deluan/navidrome:0.65.0
+    image: deluan/navidrome:0.66.0
     labels:
       - 'wud.tag.include=^\d+\.\d+\.\d+$$'
     container_name: navidrome
@@ -263,7 +259,7 @@ services:
       interval: 30s
       retries: 3
   lidarr:
-    image: ghcr.io/linuxserver/lidarr:3.1.6.5079-ls53
+    image: ghcr.io/linuxserver/lidarr:3.1.6.5079-ls54
     labels:
       - 'wud.tag.include=^\d+\.\d+\.\d+\.\d+-ls\d+$$'
       # wud's loose semver parse mangles 4.0.19.2979 into 4.0.1-9...; rewrite to 4.0.19-2979.<ls> first
