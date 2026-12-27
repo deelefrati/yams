@@ -248,7 +248,7 @@ services:
       PGID: 1000
       SONARR_API_KEY: ${SONARR_API_KEY}
       RADARR_API_KEY: ${RADARR_API_KEY}
-      QBITTORRENT_PASSWORD: ${QBITTORRENT_PASSWORD}
+      QBITTORRENT_API_KEY: ${QBITTORRENT_API_KEY}
     volumes:
       - ${INSTALL_DIRECTORY}/config/decluttarr/config.yaml:/app/config/config.yaml
   navidrome:
