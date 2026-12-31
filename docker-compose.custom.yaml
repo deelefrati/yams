@@ -209,7 +209,7 @@ services:
       - UMASK=022
       - TZ=America/Sao_Paulo
   trawl:
-    image: ghcr.io/germondai/trawl:2.0.1
+    image: ghcr.io/germondai/trawl:2.1.0
     labels:
       - 'wud.tag.include=^\d+\.\d+\.\d+$$'
     container_name: trawl
